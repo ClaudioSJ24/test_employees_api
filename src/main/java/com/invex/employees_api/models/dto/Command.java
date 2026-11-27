@@ -7,4 +7,5 @@ public record Command<T>(
         Long id,
         T body
 ) {
+
 }
