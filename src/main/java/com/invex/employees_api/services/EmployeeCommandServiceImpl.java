@@ -75,7 +75,7 @@ public class EmployeeCommandServiceImpl implements EmployeeCommandService {
 
     private Reply<?> sendAndAwait(Duration duration, Command<EmployeeDto> cmd) {
         String correlationId = UUID.randomUUID().toString();
-        logger.info("API products Client creating product with correlationId={} ", correlationId);
+        logger.info("API Employee creating employee with correlationId={} ", correlationId);
         Message<Command<EmployeeDto>> message = MessageBuilder.withPayload(cmd)
                 .setHeader("correlationId", correlationId)
                 .build();

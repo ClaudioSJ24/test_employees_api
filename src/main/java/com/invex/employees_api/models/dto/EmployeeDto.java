@@ -7,19 +7,17 @@ import jakarta.validation.constraints.NotNull;
 public record EmployeeDto(
         @NotBlank
         String firstName,
-        String middleName,       // optional
+        String middleName,
         @NotBlank
         String paternalSurname,
         @NotBlank
-        String maternalSurname,  // optional
-        //Integer age,
+        String maternalSurname,
         @NotNull(message = "Gender is mandatory")
         Gender gender,
         @NotBlank
-        String dateOfBirth,      // dd-MM-yyyy
+        String dateOfBirth,
         @NotBlank
-        String jobTitle
-        //Instant entryDate,       // automatic when null
-        //Boolean active
+        String jobTitle,
+        Boolean active
 ) {
 }
