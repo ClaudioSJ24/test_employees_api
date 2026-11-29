@@ -60,13 +60,6 @@ public class EmployeeCommandServiceImpl implements EmployeeCommandService {
     }
 
     @Override
-    public Reply<?> sendGetNameCommandAndAwait(String name, Duration duration) {
-
-
-        return null;
-    }
-
-    @Override
     public Reply<?> sendGetAllCommandAndAwait(Duration duration) {
 
         return sendAndAwait(duration, new Command<>(CommandType.GET_ALL, null, null));

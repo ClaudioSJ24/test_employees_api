@@ -11,6 +11,5 @@ public interface EmployeeCommandService {
     Reply<?> sendUpdateCommandAndAwait(EmployeeDto employeeDto, Long id, Duration duration);
     Reply<?> sendDeleteCommandAndAwait(Long id, Duration duration);
     Reply<?> sendGetIdCommandAndAwait(Long id, Duration duration);
-    Reply<?> sendGetNameCommandAndAwait(String name, Duration duration);
     Reply<?> sendGetAllCommandAndAwait(Duration duration);
 }

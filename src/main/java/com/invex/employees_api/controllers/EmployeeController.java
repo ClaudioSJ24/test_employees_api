@@ -3,6 +3,12 @@ package com.invex.employees_api.controllers;
 import com.invex.employees_api.models.dto.EmployeeDto;
 import com.invex.employees_api.models.dto.Reply;
 import com.invex.employees_api.services.EmployeeCommandService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +19,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/employees")
+@Tag(name = "Employees", description = "Operations for managing employees")
 public class EmployeeController {
 
     private final EmployeeCommandService employeeCommandService;
@@ -21,6 +28,10 @@ public class EmployeeController {
         this.employeeCommandService = employeeCommandService;
     }
 
+    @Operation(summary = "Create employee", description = "Send the registration command and wait up to 5 seconds for the response.")
+    @ApiResponse(responseCode = "200", description = "Create employee",
+            content = @Content(schema = @Schema(implementation = EmployeeDto.class)))
+    @ApiResponse(responseCode = "400", description = "Invalid data or unsuccessful command", content = @Content)
     @PostMapping
     public ResponseEntity<?> createEmployee(@Valid @RequestBody EmployeeDto employeeDto){
 
@@ -29,6 +40,10 @@ public class EmployeeController {
 
     }
 
+    @Operation(summary = "Update employee", description = "Update an employee by their ID")
+    @ApiResponse(responseCode = "200", description = "Update employee",
+            content = @Content(schema = @Schema(implementation = EmployeeDto.class)))
+    @ApiResponse(responseCode = "400", description = "Invalid data or unsuccessful command", content = @Content)
     @PutMapping("/{id}")
     public ResponseEntity<?> updateEmployee(@PathVariable Long id, @Valid @RequestBody EmployeeDto employeeDto){
 
@@ -36,6 +51,9 @@ public class EmployeeController {
 
     }
 
+    @Operation(summary = "Delete employee", description = "Delete an employee by their ID")
+    @ApiResponse(responseCode = "200", description = "Delete employee")
+    @ApiResponse(responseCode = "400", description = "Could not be deleted", content = @Content)
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteEmployee(@PathVariable Long id){
 
@@ -43,6 +61,10 @@ public class EmployeeController {
 
     }
 
+    @Operation(summary = "Look up employee", description = "Retrieves an employee by their ID")
+    @ApiResponse(responseCode = "200", description = "Employee found",
+            content = @Content(schema = @Schema(implementation = EmployeeDto.class)))
+    @ApiResponse(responseCode = "400", description = "Unsuccessful query", content = @Content)
     @GetMapping("/{id}")
     public ResponseEntity<?> getIdEmployee(@PathVariable Long id){
 
@@ -50,6 +72,10 @@ public class EmployeeController {
 
     }
 
+    @Operation(summary = "List employees", description = "Obtiene todos los empleados")
+    @ApiResponse(responseCode = "200", description = "List of employees",
+            content = @Content(array = @ArraySchema(schema = @Schema(implementation = EmployeeDto.class))))
+    @ApiResponse(responseCode = "400", description = "Unsuccessful query", content = @Content)
     @GetMapping
      public  ResponseEntity<?> getAllEmployees(){
 
